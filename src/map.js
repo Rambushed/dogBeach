@@ -11,17 +11,18 @@ export function createMap(containerId) {
 
     //creates an attribution overlay to accredit the API being used.
 	attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-}).addTo(map);
-return map;
+    }).addTo(map);
+
+    return map;
 }
 
-export function createMarker(map) {
-    //create a new marker at given coordinates and add to existing map passed as param
-    const marker = new Marker([-42.88, 147.33]).addTo(map);
+export function createMarker(map, beaches) {
 
-    //create popup window for the marker when tapped
-    marker.bindPopup("<b>Test Marker</b><br>cool.").openPopup();
-
-    //add marker to map
-    marker.addTo(map);
+    // take the beaches parameter and do this for each beach entry
+    beaches.forEach(beach => {
+        //create a new marker at given coordinates and add to existing map passed as param
+        const marker = new Marker([beach.lat, beach.lng]).addTo(map);
+        //create popup window for the marker when tapped with corresponding name from the current array item
+        marker.bindPopup(`<b>${beach.name}</b>`);  
+    });
 };
