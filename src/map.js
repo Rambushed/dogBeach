@@ -16,6 +16,7 @@ export function createMap(containerId) {
     return map;
 }
 
+// takes beaches from a JSON file and makes markers using their data.
 export function createMarker(map, beaches) {
 
     // take the beaches parameter and do this for each beach entry
