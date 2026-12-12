@@ -26,7 +26,12 @@ export function createMarker(map, beaches) {
         const marker = new CircleMarker([beach.lat, beach.lng], {
             // assign color value of the circle marker to the respective status value which maps to the above objects
             color: statusColors[beach.status] || 'gray',
-            radius: 15
+            // set radius of circle 
+            radius: 20,
+            //set stroke weight of outer circle line
+            weight: 6,
+            // set opacity of the internal section of the markers
+            fillOpacity: 0.6
         }).addTo(map);
         //create popup window for the marker when tapped with corresponding name from the current array item
         marker.bindPopup(`<b>${beach.name}</b>`);  
