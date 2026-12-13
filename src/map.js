@@ -34,6 +34,6 @@ export function createMarker(map, beaches) {
             fillOpacity: 0.6
         }).addTo(map);
         //create popup window for the marker when tapped with corresponding name from the current array item
-        marker.bindPopup(`<b>${beach.name}</b>`);  
+        marker.bindPopup(`<b>${beach.name}</b><br>${beach.statusLabel} <br> ${beach.notes}`);  
     });
 };
